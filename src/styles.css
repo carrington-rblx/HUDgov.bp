@@ -6,7 +6,9 @@ html, body, #root { margin: 0; min-height: 100%; width: 100%; }
 body { background: #303234; }
 .page-shell { width: 100%; min-height: 100vh; padding: 0 2px; }
 .hero { height: min(856px, 100vh); min-height: 680px; position: relative; overflow: hidden; border-radius: 0 0 7px 7px; isolation: isolate; background: #171d23; }
-.hero-photo { position: absolute; z-index: -3; inset: -9px; background-image: url('https://www.va.gov/img/homepage/hero-veterans-day-still.jpg'); background-size: cover; background-position: center 45%; filter: blur(3.2px); transform: scale(1.018); }
+@keyframes hero-drift { from { transform: scale(1.018) translate3d(0, 0, 0); } to { transform: scale(1.045) translate3d(-.35%, .25%, 0); } }
+.hero-photo { animation: hero-drift 24s ease-in-out infinite alternate; position: absolute; z-index: -3; inset: -9px; background-image: url('https://www.va.gov/img/homepage/hero-veterans-day-still.jpg'); background-size: cover; background-position: center 45%; filter: blur(3.2px); transform: scale(1.018); }
+.hero-photo.is-paused { animation-play-state: paused; }
 .hero-shade { position: absolute; z-index: -2; inset: 0; background: rgba(0, 0, 0, .55); }
 .site-header { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1440px, calc(100% - 64px)); height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; white-space: nowrap; }
 .brand { color: white; text-decoration: none; display: flex; align-items: center; flex: 0 0 auto; height: 52px; gap: 9px; }
