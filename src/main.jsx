@@ -16,7 +16,7 @@ function App() {
   return (
     <main className="page-shell">
       <section className="hero" aria-label="Welcome to VA">
-        <div className="hero-photo" />
+        <div className={`hero-photo ${paused ? 'is-paused' : ''}`} />
         <div className="hero-shade" />
         <header className="site-header">
           <a className="brand" href="https://www.va.gov/" aria-label="U.S. Department of Veterans Affairs home">
